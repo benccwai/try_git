@@ -1,0 +1,7 @@
+{
+  "title": "Convention over configuration",
+  "risk": "Potentially problematic",
+  "humanAdvantage": "Less boilerplate; learn the convention once",
+  "agentDifficulty": "Hidden rules: filename suffix, default export, id derived from filename",
+  "protectedFiles": ["src/api.ts"]
+}

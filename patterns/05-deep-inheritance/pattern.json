@@ -1,0 +1,7 @@
+{
+  "title": "Deep inheritance",
+  "risk": "Potentially problematic",
+  "humanAdvantage": "Expresses conceptual 'is-a' relationships",
+  "agentDifficulty": "Free spins inherit their activation rule from BonusFeature two levels up; changing it in place breaks the bonus",
+  "protectedFiles": ["src/api.ts"]
+}

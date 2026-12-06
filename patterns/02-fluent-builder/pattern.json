@@ -1,0 +1,7 @@
+{
+  "title": "Fluent interfaces and method chaining",
+  "risk": "Potentially problematic",
+  "humanAdvantage": "Reads like a sentence; intent is obvious",
+  "agentDifficulty": "Mutation semantics are hidden: presets share one mutable builder, and build() copies only shallowly",
+  "protectedFiles": ["src/api.ts"]
+}

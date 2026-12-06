@@ -1,0 +1,7 @@
+{
+  "title": "Closures and implicit state",
+  "risk": "Depends heavily on implementation",
+  "humanAdvantage": "Compact encapsulation; no state plumbing",
+  "agentDifficulty": "Function signatures hide that module-level closures retain and share mutable state across sessions",
+  "protectedFiles": ["src/api.ts"]
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Metaprogramming and decorators",
+  "risk": "Particularly challenging for static reasoning",
+  "humanAdvantage": "Declarative, clean-looking classes",
+  "agentDifficulty": "Registration is a side effect of decorators that only run if the module is imported; handler wiring lives in a registry far from the class",
+  "protectedFiles": ["src/api.ts"]
+}

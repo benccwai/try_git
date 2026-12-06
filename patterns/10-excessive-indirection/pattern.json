@@ -1,0 +1,7 @@
+{
+  "title": "Clever abstractions and excessive indirection",
+  "risk": "Common source of unnecessary complexity",
+  "humanAdvantage": "Each layer has a legitimate reason; the call site reads as a sentence",
+  "agentDifficulty": "A single state change crosses six layers; two call sites, a string-keyed factory and an autoplay-only deferred strategy all need the same rule",
+  "protectedFiles": ["src/api.ts"]
+}
