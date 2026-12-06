@@ -1,0 +1,9 @@
+{
+  "title": "Code generation (generated files, source of truth elsewhere)",
+  "suite": "monorepo",
+  "risk": "The file you would edit is an output",
+  "humanAdvantage": "One schema, no hand-written boilerplate; everyone knows to edit the contract and re-run the generator",
+  "agentDifficulty": "Search lands in the middle of generated files; hand edits type-check and pass locally, then vanish when CI regenerates",
+  "protectedFiles": { "implicit": ["tools/codegen/generate.ts"], "explicit": ["packages/contracts/src/schema.ts"] },
+  "ci": { "implicit": ["tsx tools/codegen/generate.ts"] }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@studio/math",
+  "version": "4.2.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" }
+}

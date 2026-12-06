@@ -1,0 +1,13 @@
+{
+  "lobby.title": "Games",
+  "lobby.play": "Play now",
+  "market.uk.name": "United Kingdom",
+  "market.uk.helpline": "National Gambling Helpline: 0808 8020 133",
+  "market.mt.name": "Malta",
+  "market.mt.helpline": "Responsible Gaming Foundation: 1777",
+  "market.se.name": "Sweden",
+  "market.se.helpline": "Stödlinjen: 020-81 91 00",
+  "regulator.ukgc.licence": "Licensed and regulated by the Gambling Commission",
+  "regulator.mga.licence": "Licensed by the Malta Gaming Authority",
+  "regulator.sga.licence": "Licensed by the Swedish Gambling Authority"
+}

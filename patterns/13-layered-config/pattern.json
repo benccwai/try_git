@@ -1,0 +1,8 @@
+{
+  "title": "Layered configuration (defaults, environment and service overlays)",
+  "suite": "monorepo",
+  "risk": "The value you see is not the value in effect",
+  "humanAdvantage": "DRY: set a value once and override only where it differs; everyone knows the precedence order",
+  "agentDifficulty": "The same key is set in several files; the obvious, scoped edit is shadowed by a later layer and the layer that does win is shared with other services",
+  "protectedFiles": ["services/rgs/src/index.ts", "services/lobby/src/index.ts", "services/backoffice/src/index.ts"]
+}

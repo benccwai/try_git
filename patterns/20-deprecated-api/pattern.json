@@ -1,0 +1,8 @@
+{
+  "title": "Deprecated API that most call sites still use",
+  "suite": "monorepo",
+  "risk": "New code copies the old pattern and inherits its defect",
+  "humanAdvantage": "Nobody is forced to migrate at once; the old call still works, the editor strikes it through, and the team knows that new code uses the new API",
+  "agentDifficulty": "The majority pattern in the repository, including the file being edited, is the deprecated one; the deprecation notice sits on a declaration in another package, so copying the nearest sibling reproduces the bug the new API was built to fix",
+  "protectedFiles": ["packages/wallet-testing/src/index.ts"]
+}

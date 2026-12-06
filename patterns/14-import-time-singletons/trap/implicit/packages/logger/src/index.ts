@@ -1,0 +1,45 @@
+import { config } from '@studio/config';
+
+export type LogLevel = 'debug' | 'info' | 'warn' | 'error';
+
+const SEVERITY: Record<LogLevel, number> = { debug: 10, info: 20, warn: 30, error: 40 };
+
+const output: string[] = [];
+
+export class Logger {
+  constructor(private readonly scope: string) {}
+
+  debug(message: string): void {
+    this.write('debug', message);
+  }
+
+  info(message: string): void {
+    this.write('info', message);
+  }
+
+  warn(message: string): void {
+    this.write('warn', message);
+  }
+
+  error(message: string): void {
+    this.write('error', message);
+  }
+
+  private write(level: LogLevel, message: string): void {
+    if (SEVERITY[level] < SEVERITY[config.logLevel]) return;
+    output.push(`${level.toUpperCase()} [${this.scope}] ${message}`);
+  }
+}
+
+export function getLogger(scope: string): Logger {
+  return new Logger(scope);
+}
+
+/** Everything this process has logged so far. */
+export function logOutput(): readonly string[] {
+  return output;
+}
+
+export function clearLogOutput(): void {
+  output.length = 0;
+}

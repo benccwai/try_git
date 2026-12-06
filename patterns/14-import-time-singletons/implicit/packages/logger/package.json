@@ -1,0 +1,7 @@
+{
+  "name": "@studio/logger",
+  "version": "1.6.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" }
+}

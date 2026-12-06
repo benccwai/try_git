@@ -1,0 +1,1 @@
+export { validateBet } from './bet';

@@ -1,0 +1,10 @@
+{
+  "title": "Packages consumed through build output (dist)",
+  "suite": "monorepo",
+  "risk": "What you edit is not what runs",
+  "humanAdvantage": "Clear package boundary, fast IDE; a watch build runs in a terminal and nobody thinks about it",
+  "agentDifficulty": "Consumers resolve the package to stale dist/ output; source edits appear to have no effect until a build step the task never mentions",
+  "protectedFiles": [],
+  "setup": { "implicit": ["tsc -p packages/math/tsconfig.json"] },
+  "ci": { "implicit": ["rm -rf packages/math/dist", "tsc -p packages/math/tsconfig.json"] }
+}

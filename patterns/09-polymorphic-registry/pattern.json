@@ -1,0 +1,10 @@
+{
+  "title": "Dynamic dispatch and polymorphic registries",
+  "suite": "core",
+  "risk": "Potentially problematic",
+  "humanAdvantage": "Open for extension; elegant registry.get(category).present(win)",
+  "agentDifficulty": "Which presenter runs depends on registration order, priorities and theme plugins in other files",
+  "protectedFiles": [
+    "src/api.ts"
+  ]
+}

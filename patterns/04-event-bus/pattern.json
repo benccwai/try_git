@@ -1,0 +1,10 @@
+{
+  "title": "Event-driven architecture and hidden execution flow",
+  "suite": "core",
+  "risk": "High risk for debugging",
+  "humanAdvantage": "Loose coupling; 'a win happened, several things react'",
+  "agentDifficulty": "The result depends on listener registration order spread across files; a listener mutates the shared event payload",
+  "protectedFiles": [
+    "src/api.ts"
+  ]
+}

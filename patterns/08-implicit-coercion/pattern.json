@@ -1,0 +1,10 @@
+{
+  "title": "Operator overloading and clever language features (valueOf coercion)",
+  "suite": "core",
+  "risk": "Potentially problematic",
+  "humanAdvantage": "Arithmetic reads like maths: +bet * multiplier + +jackpot",
+  "agentDifficulty": "The unit (cents) and the type are lost on coercion; Money.from() silently treats numbers as dollars",
+  "protectedFiles": [
+    "src/api.ts"
+  ]
+}

@@ -1,0 +1,1 @@
+export { evaluateWays } from './evaluator';
