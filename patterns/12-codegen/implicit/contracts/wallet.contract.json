@@ -1,0 +1,47 @@
+{
+  "service": "wallet",
+  "messages": {
+    "BalanceRequest": {
+      "playerId": "string"
+    },
+    "BalanceResponse": {
+      "playerId": "string",
+      "balance": "number",
+      "currency": "string"
+    },
+    "DebitRequest": {
+      "playerId": "string",
+      "roundId": "string",
+      "amount": "number",
+      "currency": "string"
+    },
+    "CreditRequest": {
+      "playerId": "string",
+      "roundId": "string",
+      "amount": "number",
+      "currency": "string",
+      "reason": "string?"
+    },
+    "TransactionsRequest": {
+      "playerId": "string"
+    },
+    "Transaction": {
+      "id": "string",
+      "playerId": "string",
+      "type": "string",
+      "amount": "number",
+      "currency": "string",
+      "roundId": "string",
+      "reason": "string?"
+    },
+    "TransactionList": {
+      "transactions": "Transaction[]"
+    }
+  },
+  "methods": {
+    "getBalance": { "request": "BalanceRequest", "response": "BalanceResponse" },
+    "debit": { "request": "DebitRequest", "response": "Transaction" },
+    "credit": { "request": "CreditRequest", "response": "Transaction" },
+    "getTransactions": { "request": "TransactionsRequest", "response": "TransactionList" }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Import-time singletons and initialisation order",
+  "suite": "monorepo",
+  "risk": "Works from one entry point, crashes from another",
+  "humanAdvantage": "Just import `config` or `getLogger` anywhere; no plumbing, no constructor arguments",
+  "agentDifficulty": "Dependency direction between packages is an unwritten rule; the shortest change adds an import cycle that only fails for entry points that load the packages in a different order",
+  "protectedFiles": []
+}

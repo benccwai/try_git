@@ -1,0 +1,16 @@
+{
+  "name": "@studio/lobby",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {
+    "@studio/compliance": "*",
+    "@studio/currency": "*",
+    "@studio/emberfox": "*",
+    "@studio/jurisdictions": "*",
+    "@studio/localization": "*",
+    "@studio/starfall": "*",
+    "@studio/tidepool": "*"
+  }
+}

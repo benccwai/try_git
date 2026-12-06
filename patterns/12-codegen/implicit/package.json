@@ -1,0 +1,11 @@
+{
+  "name": "studio",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "services/*"],
+  "scripts": {
+    "codegen": "tsx tools/codegen/generate.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

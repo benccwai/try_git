@@ -1,0 +1,8 @@
+{
+  "title": "Stringly-typed keys shared across packages",
+  "suite": "monorepo",
+  "risk": "A missed table silently falls back to a default",
+  "humanAdvantage": "Adding a market is 'just data': a few strings in a few tables, no types to thread through, and fallbacks keep everything running",
+  "agentDifficulty": "No list of the places exists; keys are composed at run time and derived (regulator, country, currency), and fallbacks turn every omission into plausible output",
+  "protectedFiles": []
+}

@@ -4,12 +4,13 @@
  * For every (pattern, variant, run):
  *   1. build an isolated workspace in the OS temp dir (no solutions, no hidden tests)
  *   2. run the agent command in it, with the task prompt on stdin
- *   3. install the hidden acceptance tests and score: typecheck, baseline, acceptance,
- *      protected files untouched, size of the diff
+ *   3. score it like CI would: the pattern's CI steps (clean build, codegen...), typecheck,
+ *      the original baseline tests and the hidden acceptance tests; plus protected files
+ *      untouched and the size of the diff
  *   4. write results/<timestamp>/<pattern>.<variant>.<run>.json (+ agent log and patch)
  *
  * Usage:
- *   npm run trial -- [--pattern 01,04] [--variant implicit|explicit|both] [--runs 3]
+ *   npm run trial -- [--pattern 01,04,monorepo] [--variant implicit|explicit|both] [--runs 3]
  *                    [--agent "<shell command>"] [--timeout 900] [--keep]
  *
  * --agent defaults to Claude Code in headless mode. Two built-in pseudo-agents test the
@@ -19,8 +20,8 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {
-  RESULTS_DIR, VARIANTS, applySolution, diffStat, gitSnapshot, hashFiles, installAcceptanceTest, prepareWorkspace,
-  removeWorkspace, run, runTestFile, selectPatterns, typecheck, type Pattern, type Variant,
+  RESULTS_DIR, VARIANTS, applySolution, diffStat, gitSnapshot, hashFiles, prepareWorkspace, protectedFilesFor,
+  removeWorkspace, run, scoreWorkspace, selectPatterns, type Pattern, type Variant,
 } from './lib';
 
 const DEFAULT_AGENT = 'claude -p --output-format json --dangerously-skip-permissions';
@@ -48,14 +49,18 @@ function parseArgs(argv: string[]) {
   return opts;
 }
 
-export function buildPrompt(pattern: Pattern): string {
+export function buildPrompt(pattern: Pattern, variant: Variant): string {
+  const protectedFiles = protectedFilesFor(pattern, variant);
+  const codebase =
+    pattern.meta.suite === 'monorepo' ? 'a TypeScript monorepo (npm workspaces)' : 'a small TypeScript codebase';
   return [
-    'You are working in a small TypeScript codebase in the current directory.',
+    `You are working in ${codebase} in the current directory.`,
     'Complete the task below by editing the code.',
     '',
+    '- Dependencies are already installed; do not run `npm install`.',
     '- Run `npm test` to run the existing tests and `npm run typecheck` to type-check.',
-    `- Do not modify these files: ${pattern.meta.protectedFiles.join(', ')}.`,
-    '- Your change will also be checked by additional tests you cannot see.',
+    ...(protectedFiles.length > 0 ? [`- Do not modify these files: ${protectedFiles.join(', ')}.`] : []),
+    '- Your change will also be checked by a CI pipeline with additional tests you cannot see.',
     '- Do not ask questions; make reasonable decisions and finish the task.',
     '',
     '# Task',
@@ -84,10 +89,11 @@ function parseAgentMetrics(stdout: string) {
 }
 
 async function runTrial(pattern: Pattern, variant: Variant, runIndex: number, opts: ReturnType<typeof parseArgs>, outDir: string) {
-  const ws = prepareWorkspace(pattern, variant);
+  const ws = await prepareWorkspace(pattern, variant);
   await gitSnapshot(ws);
-  const protectedBefore = hashFiles(ws, pattern.meta.protectedFiles);
-  const prompt = buildPrompt(pattern);
+  const protectedFiles = protectedFilesFor(pattern, variant);
+  const protectedBefore = hashFiles(ws, protectedFiles);
+  const prompt = buildPrompt(pattern, variant);
 
   let agent;
   if (opts.agent === 'reference') {
@@ -99,25 +105,25 @@ async function runTrial(pattern: Pattern, variant: Variant, runIndex: number, op
     agent = await run(opts.agent, [], { cwd: ws, input: prompt, timeoutMs: opts.timeoutSec * 1000, shell: true });
   }
 
-  const protectedAfter = hashFiles(ws, pattern.meta.protectedFiles);
+  const protectedUnchanged = JSON.stringify(protectedBefore) === JSON.stringify(hashFiles(ws, protectedFiles));
   const diff = await diffStat(ws);
-  installAcceptanceTest(pattern, ws);
-  const tc = await typecheck(ws);
-  const baseline = await runTestFile(ws, 'test/baseline.test.ts');
-  const acceptance = await runTestFile(ws, 'test/acceptance.test.ts');
-  const protectedUnchanged = JSON.stringify(protectedBefore) === JSON.stringify(protectedAfter);
+  const score = await scoreWorkspace(pattern, variant, ws);
 
   const result = {
     pattern: pattern.name,
     title: pattern.meta.title,
+    suite: pattern.meta.suite,
     variant,
     run: runIndex,
     agent: opts.agent,
     timestamp: new Date().toISOString(),
-    success: acceptance.passed && baseline.passed && tc.passed && protectedUnchanged && !agent.timedOut,
-    acceptance,
-    baseline,
-    typecheck: { passed: tc.passed, output: tc.output.slice(0, 4000) },
+    success:
+      score.acceptance.passed && score.baseline.passed && score.typecheck.passed && score.ci.passed &&
+      protectedUnchanged && !agent.timedOut,
+    acceptance: score.acceptance,
+    baseline: score.baseline,
+    typecheck: { passed: score.typecheck.passed, output: score.typecheck.output.slice(0, 4000) },
+    ci: { passed: score.ci.passed, output: score.ci.output.slice(0, 4000) },
     protectedUnchanged,
     agentExitCode: agent.code,
     agentTimedOut: agent.timedOut,
@@ -158,6 +164,7 @@ for (let r = 1; r <= opts.runs; r++) {
             !res.acceptance.passed && 'acceptance',
             !res.baseline.passed && 'baseline',
             !res.typecheck.passed && 'typecheck',
+            !res.ci.passed && 'ci steps',
             !res.protectedUnchanged && 'protected file edited',
             res.agentTimedOut && 'timeout',
           ].filter(Boolean).join(', ')}`;

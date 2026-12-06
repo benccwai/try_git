@@ -1,0 +1,8 @@
+{
+  "name": "@studio/wallet-testing",
+  "version": "6.2.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@studio/wallet": "*" }
+}

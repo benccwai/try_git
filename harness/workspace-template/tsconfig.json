@@ -5,9 +5,10 @@
     "moduleResolution": "Bundler",
     "strict": true,
     "experimentalDecorators": true,
+    "resolveJsonModule": true,
     "skipLibCheck": true,
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["src", "test"]
+  "exclude": ["node_modules", "**/dist"]
 }

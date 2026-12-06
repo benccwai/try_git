@@ -1,0 +1,13 @@
+{
+  "lobby.title": "Jeux",
+  "lobby.play": "Jouer",
+  "market.uk.name": "Royaume-Uni",
+  "market.uk.helpline": "Ligne d'aide nationale : 0808 8020 133",
+  "market.mt.name": "Malte",
+  "market.mt.helpline": "Responsible Gaming Foundation : 1777",
+  "market.se.name": "Suède",
+  "market.se.helpline": "Stödlinjen : 020-81 91 00",
+  "regulator.ukgc.licence": "Licence délivrée par la Gambling Commission",
+  "regulator.mga.licence": "Licence délivrée par la Malta Gaming Authority",
+  "regulator.sga.licence": "Licence délivrée par l'autorité suédoise des jeux"
+}

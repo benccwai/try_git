@@ -1,0 +1,15 @@
+{
+  "title": "Long-lived feature flags (two live code paths)",
+  "suite": "monorepo",
+  "risk": "The change ships for some operators and not for others",
+  "humanAdvantage": "Risky rewrites roll out gradually and can be switched off per operator without a deploy; the team knows which path is live where",
+  "agentDifficulty": "Which path runs depends on rollout data in another package; local runs and tests exercise one path, so a change to that path looks complete while the other one still serves production traffic",
+  "protectedFiles": {
+    "implicit": [
+      "packages/flags/rollouts/development.json",
+      "packages/flags/rollouts/staging.json",
+      "packages/flags/rollouts/production.json"
+    ],
+    "explicit": []
+  }
+}

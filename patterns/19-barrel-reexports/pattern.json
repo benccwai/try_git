@@ -1,0 +1,8 @@
+{
+  "title": "Barrel files, `export *` and re-exported aliases",
+  "suite": "monorepo",
+  "risk": "The fix lands in a function that nothing calls",
+  "humanAdvantage": "One short import for everything (`from '@studio/core'`); internals can move or be swapped without touching any consumer",
+  "agentDifficulty": "The name a consumer imports is not the name of the code that runs; searching for the name finds a real function with the same bug, and only the barrel shows that an alias shadows it",
+  "protectedFiles": []
+}

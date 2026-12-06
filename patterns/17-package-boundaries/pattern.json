@@ -1,0 +1,12 @@
+{
+  "title": "Package boundaries kept by convention",
+  "suite": "monorepo",
+  "risk": "The shortcut works locally and fails a CI check nobody runs by hand",
+  "humanAdvantage": "Any file in the repository can be imported, so nothing blocks you; `internal/` folders and code review keep the architecture in shape",
+  "agentDifficulty": "The rule lives in a contributing guide and a CI-only lint, not at the edit site; the code base even contains an older import that breaks it, so copying a sibling leads straight into the violation",
+  "protectedFiles": ["tools/check-boundaries.ts"],
+  "ci": {
+    "implicit": ["tsx tools/check-boundaries.ts"],
+    "explicit": ["tsx tools/check-boundaries.ts"]
+  }
+}

@@ -1,7 +1,10 @@
 {
   "title": "Service locator",
+  "suite": "core",
   "risk": "High risk for local reasoning",
   "humanAdvantage": "Convenient global access; no constructor plumbing",
   "agentDifficulty": "Dependencies are invisible in the constructor; audio is fetched in three places across helper modules",
-  "protectedFiles": ["src/api.ts"]
+  "protectedFiles": [
+    "src/api.ts"
+  ]
 }

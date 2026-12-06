@@ -1,0 +1,8 @@
+{
+  "name": "@studio/emberfox",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@studio/game-kit": "*" }
+}

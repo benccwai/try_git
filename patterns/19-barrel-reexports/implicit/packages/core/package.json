@@ -1,0 +1,8 @@
+{
+  "name": "@studio/core",
+  "version": "9.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@studio/math": "*" }
+}

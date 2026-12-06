@@ -1,0 +1,8 @@
+{
+  "name": "@studio/rgs",
+  "version": "7.0.3",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@studio/engine": "*" }
+}

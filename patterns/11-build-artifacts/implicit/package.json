@@ -1,0 +1,11 @@
+{
+  "name": "studio",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "games/*"],
+  "scripts": {
+    "build": "tsc -p packages/math/tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Ambient request context and default query scopes",
+  "suite": "monorepo",
+  "risk": "A query that looks right leaks another tenant's data",
+  "humanAdvantage": "Handlers stay tiny: nobody has to pass the tenant around or remember the `not deleted` filter, the platform does it for every query",
+  "agentDifficulty": "The filters that matter are not in the code being edited; the first query that needs to see past one default scope reaches for the escape hatch, which silently drops the other one too",
+  "protectedFiles": []
+}

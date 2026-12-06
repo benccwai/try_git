@@ -1,0 +1,10 @@
+{
+  "name": "studio",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "services/*", "tools/*"],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}
